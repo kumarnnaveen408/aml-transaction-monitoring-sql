@@ -1,4 +1,4 @@
--- 5000-9999.9 is the optimal range for catching most of the ML structuring attempts
+-- 5000-9999.9 is the optimal range for catching most of the ML structuring attempts (based on Trial & Error)
 -- Rule 1A
 create or replace view txn_count_btn_2_n_30 as
 select
