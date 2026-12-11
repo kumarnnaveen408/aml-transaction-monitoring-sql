@@ -11,7 +11,7 @@ layering, and circular fund flows.
   * [`04-gather-scatter.sql`](02-detection-rules/04-gather-scatter.sql) — Gather-Scatter Layering
   * [`05-scatter-gather.sql`](02-detection-rules/05-scatter-gather.sql) — Scatter-Gather Layering
   * [`06-round-trip-layering.sql`](02-detection-rules/06-round-trip-layering.sql) — Round-Trip Layering (3-Hop & 5-Hop)
-## Data Preparation & EDA (`01-eda/`)
+## Data Preparation & EDA
 Before writing rules, I ran four checks on `hi_small_accounts` and `hi_small_trans`:
 1. **Multi-account ownership:** Grouped `hi_small_accounts` by `entity_id` and `entity_name` to see how many accounts single individuals or companies hold across banks.
 2. **Laundering rate by payment format:** Calculated the percentage of `is_laundering = 1` transactions per payment type to identify which payment formats carry the highest illicit concentration.
