@@ -11,3 +11,10 @@ layering, and circular fund flows.
   * [`04-gather-scatter.sql`](02-detection-rules/04-gather-scatter.sql) — Gather-Scatter Layering
   * [`05-scatter-gather.sql`](02-detection-rules/05-scatter-gather.sql) — Scatter-Gather Layering
   * [`06-round-trip-layering.sql`](02-detection-rules/06-round-trip-layering.sql) — Round-Trip Layering (3-Hop & 5-Hop)
+## Data Preparation & EDA (`01-eda/`)
+Before writing rules, I ran four checks on `hi_small_accounts` and `hi_small_trans`:
+1. **Multi-account ownership:** Grouped `hi_small_accounts` by `entity_id` and `entity_name` to see how many accounts single individuals or companies hold across banks.
+2. **Laundering rate by payment format:** Calculated the percentage of `is_laundering = 1` transactions per payment type to identify which payment formats carry the highest illicit concentration.
+3. **FX & amount consistency:** Checked whether `receiving_currency = payment_currency` matched `amount_received = amount_paid` on raw records.
+4. **USD standardization (`hi_small_trans_usd`):** Converted 15 currencies (including EUR, GBP, INR, and Bitcoin) into `amount_received_usd` and `amount_paid_usd` so dollar thresholds apply consistently across all rules.
+5. **USD amount distribution:** Compared min, median, 75th percentile, 90th percentile, and max USD transaction amounts between legitimate (`is_laundering = 0`) and illicit (`is_laundering = 1`) transfers to calibrate monetary thresholds.
