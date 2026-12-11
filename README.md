@@ -8,6 +8,6 @@ layering, and circular fund flows.
   * [`01_structuring&smurfing.sql`](02-detection-rules/01_structuring&smurfing.sql) - (Structuring (Smurfing))
   * [`02_fan_in.sql`](02-detection-rules/02_fan_in.sql) — Fan-In (Gather)
   * [`03_fan_out.sql`](02-detection-rules/03_fan_out.sql) — Fan-Out (Scatter)
-  * [`04-scatter-gather.sql`](02-detection-rules/04-scatter-gather.sql) — Scatter-Gather Layering
-  * [`05-gather-scatter.sql`](02-detection-rules/05-gather-scatter.sql) — Gather-Scatter Layering
+  * [`04-gather-scatter.sql`](02-detection-rules/04-gather-scatter.sql) — Gather-Scatter Layering
+  * [`05-scatter-gather.sql`](02-detection-rules/05-scatter-gather.sql) — Scatter-Gather Layering
   * [`06-round-trip-layering.sql`](02-detection-rules/06-round-trip-layering.sql) — Round-Trip Layering (3-Hop & 5-Hop)
