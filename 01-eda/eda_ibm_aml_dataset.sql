@@ -93,3 +93,21 @@ SELECT
     END, 2) AS amount_paid_usd
 FROM hi_small_trans;
 
+
+-- USD Amount Distribution: Legitimate vs. Laundering Transactions
+SELECT 
+    is_laundering,
+    COUNT(*) AS total_txns,
+    ROUND(MIN(amount_paid_usd), 2) AS min_usd,
+    ROUND(PERCENTILE_APPROX(amount_paid_usd, 0.50), 2) AS median_usd,
+    ROUND(PERCENTILE_APPROX(amount_paid_usd, 0.75), 2) AS p75_usd,
+    ROUND(PERCENTILE_APPROX(amount_paid_usd, 0.90), 2) AS p90_usd,
+    ROUND(MAX(amount_paid_usd), 2) AS max_usd
+FROM hi_small_trans_usd
+GROUP BY is_laundering;
+
+
+
+
+
+
