@@ -5,7 +5,7 @@ layering, and circular fund flows.
 ## Repository Layout
 * [`01-eda/eda_ibm_aml_dataset.sql`](01-eda/eda_ibm_aml_dataset.sql) — Account ownership checks, payment format risk breakdown, Foreign exchange validation, and creation of the `hi_small_trans_usd` view.
 * [`02-detection-rules/`](02-detection-rules/) — Individual SQL scripts for each AML detection rule (replace links below with your exact filenames):
-  * `02-detection-rules/01_structuring&smurfing.sql` — Structuring (Smurfing)
+  * [`02-detection-rules/01_structuring&smurfing.sql`] — Structuring (Smurfing)
   * `02_fan_in.sql` — Fan-In (Gather)
   * `03_fan_out.sql` — Fan-Out (Scatter)
   * `04-gather-scatter.sql` — Scatter-Gather Layering
