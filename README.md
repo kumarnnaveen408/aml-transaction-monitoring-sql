@@ -18,3 +18,23 @@ Before writing rules, I ran four checks on `hi_small_accounts` and `hi_small_tra
 3. **FX & amount consistency:** Checked whether `receiving_currency = payment_currency` matched `amount_received = amount_paid` on raw records.
 4. **USD standardization (`hi_small_trans_usd`):** Converted 15 currencies (including EUR, GBP, INR, and Bitcoin) into `amount_received_usd` and `amount_paid_usd` so dollar thresholds apply consistently across all rules.
 5. **USD amount distribution:** Compared min, median, 75th percentile, 90th percentile, and max USD transaction amounts between legitimate (`is_laundering = 0`) and illicit (`is_laundering = 1`) transfers to calibrate monetary thresholds.
+
+## Detection Rules (`02-detection-rules/`)
+All rules query `hi_small_trans_usd`:
+
+| Rule        | Typology               | What It Flags     |
+| :---        | :---                   | :---              |
+| **Rule 01** | Structuring & Smurfing | Multiple transfers just under the $10,000 reporting threshold within a short window |
+| **Rule 02** | Fan-In (Gather) | Multiple sender accounts routing funds into a single receiver account |
+| **Rule 03** | Fan-Out (Scatter) | One sender account splitting funds across multiple receiver accounts |
+| **Rule 04** | Gather-Scatter | One hub account collecting funds from several senders and dispersing them to several receivers |
+| **Rule 05** | Scatter-Gather | One sender dispersing funds across intermediaries that reconsolidate into one destination |
+| **Rule 06** | Round-Trip Layering | Closed-loop circular transfers (`3-hop` and `5-hop`) returning principal to the origin account within a short window |
+
+## Dataset & Setup
+
+* **Source:** [IBM Transactions for Anti-Money Laundering (AML)](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) on Kaggle (`HI-Small_Trans.csv` and `HI-Small_accounts.csv`).
+* **How to run:** Load both CSVs into Databricks as `hi_small_trans` and `hi_small_accounts`, run `01-eda/eda_ibm_aml_dataset.sql` to build the `hi_small_trans_usd` view, then run any script in `02-detection-rules/`.
+
+
+
